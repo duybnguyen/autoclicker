@@ -1,0 +1,10 @@
+# py2app reads install_requires from setup.py, and setuptools 75+ errors
+# out with "install_requires is no longer supported" if [build-system]
+# is declared in pyproject.toml. So we keep pyproject.toml minimal:
+# pytest config only. Project metadata lives in setup.py.
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+pythonpath = ["src"]
+addopts = "-ra"
